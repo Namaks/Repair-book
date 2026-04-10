@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Сервисный центр - Ремонт оборудования</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+
+</head>
+<body>
+
+<h1>🏢 Сервисный центр</h1>
+<p style="text-align: center; font-size: 18px;">Добро пожаловать! Выберите действие:</p>
+
+<div class="menu">
+  <!-- Карточка: Приём оборудования -->
+  <div class="menu-card">
+    <div class="icon">📥</div>
+    <h3>Приём оборудования</h3>
+    <p>Зарегистрировать новое оборудование, поступившее в ремонт</p>
+    <a th:href="@{/web/equipmentAdd}">➕ Принять в ремонт</a>
+  </div>
+
+  <!-- Карточка: Список оборудования -->
+  <div class="menu-card">
+    <div class="icon">📋</div>
+    <h3>Список оборудования</h3>
+    <p>Просмотреть всё оборудование, находящееся в ремонте</p>
+    <a th:href="@{/web/equipments}">📋 Показать список</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить оборудовние</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Ввод оборудовния</h1>
+
+     <form action="#" th:action="@{/web/equipmentAdd}" th:object="${equipment}" method="post">
+         <label for="name">название оборудования</label>
+         <input type="text" id="name" th:field="*{name}" autocomplete="on" required>
+
+         <label for="number">номер оборудования</label>
+         <input type="text" id="number" th:field="*{number}" autocomplete="on" required>
+
+         <label for="raion">название района</label>
+         <input type="text" id="raion" th:field="*{raion}" autocomplete="on" required>
+
+         <label for="dateOfInputIn">Дата поступления</label>
+         <input type="text" id="dateOfInputIn" th:field="*{dateOfInputIn}" autocomplete="on" required>
+
+         <label for="dateOfOut">Дата выдачи</label>
+         <input type="text" id="dateOfOut" th:field="*{dateOfOut}" autocomplete="on" required>
+
+         <button type="submit">сохранить</button>
+     </form>
+
+    <br/>
+    <a th:href="@{/web/equipments}">назад к списку</a>
+</body>
+</html>
