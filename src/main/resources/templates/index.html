@@ -2,32 +2,183 @@
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сервисный центр - Ремонт оборудования</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/index.css}">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Главный заголовок */
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      color: white;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header h1 span {
+      background: rgba(255,255,255,0.2);
+      padding: 0 15px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.95);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    /* Сетка карточек */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    /* Карточка */
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+    }
+
+    /* Иконка */
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    /* Заголовок карточки */
+    .menu-card h3 {
+      font-size: 1.8rem;
+      color: #333;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    /* Описание */
+    .menu-card p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    /* Кнопка */
+    .menu-card a {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .menu-card a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card {
+        padding: 30px 20px;
+      }
+    }
+
+    /* Декоративные элементы */
+    .bg-decoration {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.1;
+      font-size: 100px;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
-
-<h1>🏢 Сервисный центр</h1>
-<p style="text-align: center; font-size: 18px;">Добро пожаловать! Выберите действие:</p>
-
-<div class="menu">
-  <!-- Карточка: Приём оборудования -->
-  <div class="menu-card">
-    <div class="icon">📥</div>
-    <h3>Приём оборудования</h3>
-    <p>Зарегистрировать новое оборудование, поступившее в ремонт</p>
-    <a th:href="@{/web/equipmentAdd}">➕ Принять в ремонт</a>
+<div class="container">
+  <div class="header">
+    <h1>
+      <span>🏢 Сервисный центр</span>
+    </h1>
+    <p class="subtitle">Добро пожаловать! Выберите действие ниже</p>
   </div>
 
-  <!-- Карточка: Список оборудования -->
-  <div class="menu-card">
-    <div class="icon">📋</div>
-    <h3>Список оборудования</h3>
-    <p>Просмотреть всё оборудование, находящееся в ремонте</p>
-    <a th:href="@{/web/equipments}">📋 Показать список</a>
+  <div class="menu">
+    <!-- Карточка: Приём оборудования -->
+    <div class="menu-card">
+      <div class="icon">📥</div>
+      <h3>Приём оборудования</h3>
+      <p>Зарегистрировать новое оборудование,<br>поступившее в ремонт</p>
+      <a th:href="@{/web/equipmentAdd}">➕ Принять в ремонт</a>
+    </div>
+
+    <!-- Карточка: Список оборудования -->
+    <div class="menu-card">
+      <div class="icon">📋</div>
+      <h3>Список оборудования</h3>
+      <p>Просмотреть всё оборудование,<br>находящееся в ремонте</p>
+      <a th:href="@{/web/equipments}">📋 Показать список</a>
+    </div>
   </div>
 </div>
 
+<div class="bg-decoration">
+  🔧⚙️🛠️
+</div>
 </body>
 </html>
