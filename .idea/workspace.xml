@@ -5,23 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7136b8b5-0489-4569-91d0-dd13c59b7b4e" name="Changes" comment="Base version">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/target/RepairBook-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/target/RepairBook-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/target/maven-archiver/pom.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/artifacts/RepairBook_jar.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/repairdb.mv.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/repairdb.mv.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/RepairBook_jar/RepairBook-1.0-SNAPSHOT.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/RepairBook_jar/installer/RepairBook-1.0.exe" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/RepairBook_jar/start_app.bat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Controller/Test1Controller.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/RepairBookSpringBootApp.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/META-INF/MANIFEST.MF" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -114,7 +98,7 @@
       <updated>1775926306728</updated>
       <workItem from="1775926309812" duration="522000" />
       <workItem from="1775938990092" duration="3917000" />
-      <workItem from="1775943090563" duration="1484000" />
+      <workItem from="1775943090563" duration="2286000" />
     </task>
     <task id="LOCAL-00002" summary="Base version">
       <option name="closed" value="true" />
