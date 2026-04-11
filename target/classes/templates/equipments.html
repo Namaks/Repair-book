@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ремонтируемое оборудование</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+     <h1>ремонтируемое оборудование</h1>
+
+     <!-- ФОРМА ПОИСКА ПО ИМЕНИ ИЛИ ПО НОМЕРУ-->
+     <div class="search-form">
+       <form action="/web/equipments" method="get">
+           <div>
+               <label for="name">🔍 поиск по названию</label>
+               <input type="text" id="name" name="name" th:value="${param.name}"
+                      placeholder="название оборудования">
+           </div>
+           <div>
+               <label for="number">🔍 поиск по номеру</label>
+               <input type="text" id="number" name="number" th:value="${param.number}"
+               placeholder="номер оборудования">
+           </div>
+           <div>
+               <button type="submit">Найти</button>
+           </div>
+       </form>
+         <br/>
+         <a th:href="@{/web/equipments}" class="clear-link"> ✖ Сбросить</a>
+     </div>
+	 <br/>
+
+     <!-- ИНФОРМАЦИЯ О РЕЗУЛЬТАТАХ ПОИСКА-->
+
+     <div class="result-info" th:if="${param.name !=null && !param.name.isEmpty() }">
+         🔍 Результаты поиска по названию:  <strong th:text="${param.name}"></strong>
+         <br/>
+         📊 Найдено записей:  <strong th:text="${#lists.size(equipments)}"></strong>
+     </div>
+     <div class="result-info" th:if="${param.number !=null && !param.number.isEmpty()}">
+         🔍 Результаты поиска по номеру: <strong th:text="${param.number}"></strong>
+        <br/>
+         📊 Найдено записей:  <strong th:text="${#lists.size(equipments)}"></strong>
+     </div>
+
+     <div class="result-info" th:if="${param.name == null or param.name.isEmpty() and
+     param.number == null or param.number.isEmpty()}">
+         📊 Всего записей в базе:  <strong th:text="${#lists.size(equipments)}"></strong>
+     </div>
+
+     <!-- ТАБЛИЦА С ОБОРУДОВАНИЕМ -->
+
+     <table border="1">
+      <thead>
+          <tr>
+              <th>Название оборудования</th>
+              <th>Номер оборудования</th>
+              <td>Название района</td>
+              <td>Дата поступления</td>
+              <td>Дата выдачи</td>
+          </tr>
+      </thead>
+      <tbody>
+        <tr th:each="equipment: ${equipments}">
+            <td th:text="${equipment.name}">Название оборудования</td>
+            <td th:text="${equipment.number}">Номер оборудования</td>
+            <td th:text="${equipment.raion}">Название района</td>
+            <td th:text="${equipment.dateOfInputIn}">Дата поступления</td>
+            <td th:text="${equipment.dateOfOut}">Дата выдачи</td>
+        </tr>
+      </tbody>
+  </table>
+
+   <br/>
+   <a th:href="@{/web/equipmentAdd}">добавить оборудование</a>
+
+</body>
+</html>
